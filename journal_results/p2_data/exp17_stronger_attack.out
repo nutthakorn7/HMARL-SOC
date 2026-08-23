@@ -1,0 +1,5 @@
+=== EXP#17 STRONGER ATTACK (sub0, k=20, n_eval=15, beam=4), 3 seeds ===
+seed       clean     d_1st   d_exact    d_beam | exact/1st  beam/1st
+1        -2424.8     762.3     812.8    1702.7 |      1.07      2.23
+2        -2036.5     874.5     646.4    1657.3 |      0.74      1.90
+3        -2251.7     809.5     627.6    1820.6 |      0.78      2.25

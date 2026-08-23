@@ -1,0 +1,18 @@
+=== EXP#4 attribution Fri Jul 17 06:06:52 +07 2026 ===
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/Users/pop7/.venvs/cage/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+=== EXP#4 ATTACK ATTRIBUTION (sub0, k=20, n_eval=20, common eps) ===
+checkpoint                 clean    d_grad    d_rand grad/rand seed_verdict
+none_seed1               -2391.5     724.7     -14.7    -49.30  grad>>rand
+none_seed2               -2139.6     708.7    -121.8     -5.82  grad>>rand
+none_seed3               -2204.8     969.7      75.6     12.84  grad>>rand
+none_seed4               -2635.3     664.8      20.8     32.04  grad>>rand
+none_seed42              -2164.0     211.8    -187.9     -1.13  grad>>rand
+none_seed5               -2234.9     932.6     -19.3    -48.32  grad>>rand
+
+POOLED: mean gradient-damage=702.0 | mean random-damage=-41.2 | ratio=-17.02
+Interpretation: ratio >> 1 => damage comes from gradient GUIDANCE, not generic k-bit corruption.

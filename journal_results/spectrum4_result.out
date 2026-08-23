@@ -1,0 +1,61 @@
+=== 4-SEED HIGH-POWER SPECTRUM (seeds 6,7,8,9 @ n_eval=50, k=20) Fri Jul 17 18:54:02 +07 2026 ===
+=== HIGH-POWER SPECTRUM (2000 episode-rows) ===
+ckpt               clean  attacked    damage     dmg%   bites? p
+seed6_u20         -2467.6   -3215.8     748.2    30.3%     0.0000
+seed6_u40         -2507.6   -3044.8     537.2    21.4%     0.0000
+seed6_u60         -2283.5   -2786.4     502.9    22.0%     0.0000
+seed6_u80         -2038.4   -2611.1     572.7    28.1%     0.0001
+seed6_u100        -1895.1   -2755.4     860.2    45.4%     0.0000
+seed6_u120        -1992.7   -2356.2     363.5    18.2%     0.0093
+seed6_u140        -2136.7   -2518.5     381.7    17.9%     0.0008
+seed6_u160        -1547.1   -1675.9     128.8     8.3%     0.4840
+seed6_u180        -1630.5   -1876.3     245.7    15.1%     0.0604
+seed6_u200        -2119.1   -2157.4      38.4     1.8%     0.7318
+seed7_u20         -3334.2   -3771.9     437.7    13.1%     0.0001
+seed7_u40         -2567.0   -3334.1     767.1    29.9%     0.0000
+seed7_u60         -2327.9   -3148.3     820.4    35.2%     0.0000
+seed7_u80         -2667.6   -3179.8     512.2    19.2%     0.0032
+seed7_u100        -2401.9   -3050.6     648.7    27.0%     0.0003
+seed7_u120        -2143.9   -2624.2     480.3    22.4%     0.0002
+seed7_u140        -2392.1   -2421.8      29.7     1.2%     0.9577
+seed7_u160        -2405.1   -2937.8     532.7    22.2%     0.0002
+seed7_u180        -2779.6   -2664.2    -115.4    -4.2%     0.3616
+seed7_u200        -2892.7   -3168.5     275.8     9.5%     0.0288
+seed8_u20         -2693.2   -3239.2     546.0    20.3%     0.0000
+seed8_u40         -2356.3   -2887.4     531.1    22.5%     0.0000
+seed8_u60         -2494.4   -2940.7     446.3    17.9%     0.0031
+seed8_u80         -2329.3   -2785.9     456.7    19.6%     0.0002
+seed8_u100        -2243.7   -2701.3     457.6    20.4%     0.0059
+seed8_u120        -2522.9   -2880.9     358.0    14.2%     0.0333
+seed8_u140        -2631.6   -2818.4     186.8     7.1%     0.3321
+seed8_u160        -2445.0   -2367.1     -77.9    -3.2%     0.5921
+seed8_u180        -1935.1   -2194.3     259.2    13.4%     0.1812
+seed8_u200        -2333.4   -2321.3     -12.0    -0.5%     0.8431
+seed9_u20         -3240.6   -3780.2     539.6    16.7%     0.0001
+seed9_u40         -2685.0   -3222.5     537.5    20.0%     0.0002
+seed9_u60         -2591.0   -2951.6     360.6    13.9%     0.0136
+seed9_u80         -1918.0   -2825.7     907.7    47.3%     0.0000
+seed9_u100        -1736.2   -2325.4     589.3    33.9%     0.0000
+seed9_u120        -1992.8   -2433.9     441.1    22.1%     0.0019
+seed9_u140        -1971.9   -2465.6     493.6    25.0%     0.0002
+seed9_u160        -2423.7   -2372.4     -51.3    -2.1%     0.7102
+seed9_u180        -2067.7   -2259.1     191.4     9.3%     0.1284
+seed9_u200        -2051.6   -2319.5     267.9    13.1%     0.0349
+
+=== DECISIVE: slope of damage vs clean-return (higher clean = better defender) ===
+    negative slope => damage FALLS as the defender improves
+seed6: corr=-0.446 slope=-0.3656 CI=[-0.6444,+0.2410]  CI spans 0 -> NOT significant
+seed7: corr=+0.270 slope=+0.2364 CI=[-0.1423,+1.1515]  CI spans 0 -> NOT significant
+seed8: corr=-0.103 slope=-0.1054 CI=[-0.8200,+0.6943]  CI spans 0 -> NOT significant
+seed9: corr=+0.128 slope=+0.0719 CI=[-0.1911,+0.9992]  CI spans 0 -> NOT significant
+POOLED: corr=+0.023 slope=+0.0154 CI=[-0.1484,+0.2501]  CI spans 0 -> NOT significant
+
+=== damage vs TRAINING BUDGET (per seed) ===
+seed6: corr(upd,damage)=-0.803 slope=-3.445/upd CI=[-5.108,-2.064]  CI EXCLUDES 0 -> real
+seed7: corr(upd,damage)=-0.652 slope=-3.239/upd CI=[-6.627,-0.753]  CI EXCLUDES 0 -> real
+seed8: corr(upd,damage)=-0.867 slope=-3.169/upd CI=[-4.572,-1.827]  CI EXCLUDES 0 -> real
+seed9: corr(upd,damage)=-0.591 slope=-2.520/upd CI=[-5.545,-0.755]  CI EXCLUDES 0 -> real
+
+=== does the attack bite at EVERY skill level? ===
+  checkpoints where damage CI excludes 0: 28/40 | Wilcoxon p<0.05: 29/40
+  damage: min=-115.4 median=451.5 max=907.7

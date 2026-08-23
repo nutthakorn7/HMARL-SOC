@@ -1,0 +1,18 @@
+=== EXP#11 AGENT-POSITION ASYMMETRY DIAGNOSTIC (k=20, 3 seeds x 3 episodes) ===
+Descriptive only -- n=5 agents is too small for a correlation test. Compare qualitative
+ranking against Section 7.5's known per-agent team-return damage.
+
+  seed1 done
+  seed2 done
+  seed3 done
+
+agent          mean_active   mean_lev  n_lev_samples known_damage
+sub0               0.0661     1.6329            900          859
+sub1               0.1181     1.3689            900         -217
+sub2               0.0660     1.5780            900          465
+sub3               0.1159     1.2774            900         -390
+HQ                 0.0786     2.6613            900          535
+
+Read: does the ranking of mean_active / mean_lev line up with known_damage
+(sub0=859, sub2=465, HQ=535 attackable  vs  sub1=-217, sub3=-390 not)?
+If it does not cleanly separate the two groups, report as inconclusive/still open.

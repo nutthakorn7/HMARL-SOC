@@ -1,0 +1,10 @@
+=== EXP#18 DEFENSE RECOVERY: first-order vs BEAM (k=20, n=12, held-out tau@5%FPR), per seed ===
+1        | -2490/-3392/-2814/64%           | -2490/-4061/-2522/98%
+FIRST-ORDER  POOLED recovery = 64.1%  (bootstrap 95% CI [-11.1%, 111.3%]); mean damage 902
+BEAM         POOLED recovery = 97.9%  (bootstrap 95% CI [72.3%, 144.7%]); mean damage 1571
+2        | -2300/-3039/-2356/92%           | -2300/-3891/-2310/99%
+FIRST-ORDER  POOLED recovery = 92.4%  (bootstrap 95% CI [12.7%, 184.5%]); mean damage 739
+BEAM         POOLED recovery = 99.4%  (bootstrap 95% CI [74.6%, 139.4%]); mean damage 1591
+3        | -2068/-2646/-2423/39%           | -2068/-3694/-2607/67%
+FIRST-ORDER  POOLED recovery = 38.6%  (bootstrap 95% CI [-92.3%, 193.0%]); mean damage 579
+BEAM         POOLED recovery = 66.8%  (bootstrap 95% CI [45.8%, 99.6%]); mean damage 1627

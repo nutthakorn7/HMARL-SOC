@@ -1,0 +1,12 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/Users/pop7/.venvs/cage/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+=== EXP#6 THREAT-REALISM LADDER (k=20, seeds=3, n_eval=15) ===
+--seed3-- clean=-2251.7
+  worstcase  team_return=  -3061.2  damage=   809.5 (100% of worstcase)
+  suppress   team_return=  -3072.4  damage=   820.7 (101% of worstcase)
+  feedonce   team_return=  -2755.8  damage=   504.1 (62% of worstcase)
+  shared     team_return=  -3100.4  damage=   848.7 (105% of worstcase)  per-agent-detect=1.00

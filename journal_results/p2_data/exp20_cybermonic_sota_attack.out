@@ -1,0 +1,26 @@
+=== EXP#20 FINAL: attack on Cybermonic KEEP (published CC4 learned frontier, -193.68) ===
+Released weights: github.com/cybermonic/cage-4-submission (King et al. 2025, arXiv 2509.16151)
+Setup validated: our clean baseline reproduces their published score.
+
+--- (A) k=20, i.e. 0.1% of the 84x192 node-feature matrix, n=40, stochastic eval ---
+=== EXP#20v3 STOCHASTIC attack on Cybermonic KEEP, k=20 (of 84x192=16128, ~0.1%) n=40 ===
+clean mean=-183.7  per-ep range [-377,-106]  (published KEEP -193.68)
+grad        mean=-203.0  damage=19.3  CI[-0.8 39.8]  | mean #entries changed/step=19.9
+rand        mean=-176.1  damage=-7.6  CI[-19.1   4.4]  | mean #entries changed/step=20.0
+rand_active mean=-187.5  damage=3.8  CI[-13.9  20.6]  | mean #entries changed/step=20.0
+
+--- (B) FRACTION-MATCHED k=3506 = 21.7% (same fraction as MLP headline 20/92), n=40 ---
+=== EXP#20v4 FRACTION-MATCHED attack on Cybermonic KEEP: k=3506 of 16128 = 21.7% (MLP headline = 20/92 = 21.7%), n=40 ===
+clean       mean=  -201.0  (published KEEP -193.68)
+grad        mean= -1112.0  damage=  911.0  CI[ 717.6 1113.1]  | entries changed/step=3498
+rand        mean=  -670.8  damage=  469.8  CI[398.1 546.1]  | entries changed/step=3506
+rand_active mean= -2454.6  damage= 2253.6  CI[2109.7 2398.4]  | entries changed/step=776
+
+READ-OUT:
+(A) At a tiny absolute budget (k=20, 0.1%) there is NO significant damage (CI includes 0).
+(B) At the fraction-matched budget the attack DOES significantly damage the published frontier
+    defender (+911, CI [718,1113]). BUT the attribution is far weaker than on our MLP:
+      - uniform random also damages (+470, CI excludes 0), unlike the MLP where random did ~nothing (-41)
+      - a NAIVE 'corrupt only the active telemetry' baseline inflicts 2.5x MORE damage (+2254)
+        while touching 4.5x FEWER entries (776 vs 3498) -- so our gradient primitive is clearly
+        SUBOPTIMAL on this architecture; most of its budget lands on inactive/zero entries.

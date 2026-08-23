@@ -1,0 +1,11 @@
+
+########## EXP#1 ADAPTIVE PARETO | target=sub0 | k=5 | seeds=1,2,3,4,5 ##########
+seed     clean     det@l=0     det@l=3     det@l=10    det@l=30    det@l=100    floor
+seed1    -2425         0.97      0.94      0.90      0.58      0.25     0.25
+seed2    -2036         0.94      0.93      0.78      0.60      0.45     0.45
+seed3    -2252         1.00      1.00      0.99      0.93      0.56     0.56
+seed4    -2657         1.00      0.96      0.91      0.67      0.35     0.35
+seed5    -2290         0.97      0.96      0.94      0.91      0.54     0.54
+MEDIAN det/lam: l=0:0.97  l=3:0.96  l=10:0.91  l=30:0.67  l=100:0.45
+DETECTION FLOOR (min-over-lambda, per seed) median=0.45  bootstrap 95% CI [0.25, 0.56]
+  -> if the CI lower bound stays well above 0.5, the AE is not evaded even by the adaptive attacker.
