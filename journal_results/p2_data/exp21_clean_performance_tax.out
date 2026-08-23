@@ -1,0 +1,26 @@
+=== EXP#21: CLEAN-PERFORMANCE TAX of the AE detect-and-repair layer ===
+Motivation: the paper claimed 'no clean-performance tax' in 6 places (incl. abstract) but the
+archive contained only the realized FPR (3.7-10.8%), never an end-to-end clean-return measurement.
+exp3_recovery_ci.py already COMPUTED clean-with-defense (variable cl) but only ever printed
+clean-without-defense, so the number existed and was discarded. This surfaces it.
+Protocol: identical to exp3 (k=20 checkpoints, held-out tau @5% FPR, repair-iters=5), 6 seeds,
+n=40 clean episodes/seed on a COMMON episode set, defense active vs inactive (paired).
+
+=== EXP#3 DEFENSE-RECOVERY + CIs (k=20, n_eval=40, held-out tau@FPR=5%, repair-iters=5) ===
+seed       clean_nodef clean_DEF      tax   attack  atk_def  recov%
+seed1        -2489.4   -2489.0     -0.4      nan      nan    nan%
+seed2        -2282.0   -2297.2     15.2      nan      nan    nan%
+seed3        -2151.9   -1952.0   -199.9      nan      nan    nan%
+seed4        -2572.3   -2477.8    -94.5      nan      nan    nan%
+seed42       -2104.1   -2095.2     -8.9      nan      nan    nan%
+seed5        -2112.0   -2125.1     13.1      nan      nan    nan%
+
+CLEAN-PERFORMANCE TAX (clean_nodef - clean_with_defense), per seed: [-0.4, 15.2, -199.9, -94.5, -8.9, 13.1]
+MEAN TAX = -45.9 return  (bootstrap 95% CI [-114.0, 7.2])  |  mean clean_nodef=-2285.3, mean clean_DEF=-2239.4  => -2.01% of clean
+
+READ-OUT: tax is indistinguishable from zero. CI upper bound +7.2 on a clean baseline of
+-2285.3 bounds any cost at ~0.3% of clean return; the point estimate (-45.9) is slightly
+FAVOURABLE (defense marginally helps, within noise). The claim 'no clean-performance tax' is
+therefore supported by direct measurement. The real operating cost is the false-alarm load
+(3.7-10.8% realized FPR, reported separately), not lost task performance.
+(An n=4 pilot gave mean -144.5, CI [-392.5, +88.1] - same sign, much wider; superseded.)

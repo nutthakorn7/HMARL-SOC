@@ -1,0 +1,18 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/Users/pop7/.venvs/cage/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+training subnet AE...
+
+=== ADAPTIVE-ATTACKER PARETO | k=5 | clean team_return=-2424.8 | detect-tau(FPR5%)=0.0102 ===
+lambda |  team_return |       drop | detect_rate
+0      |      -3163.5 |      738.7 | 0.97  
+3      |      -3283.7 |      858.9 | 0.94  
+10     |      -3320.3 |      895.5 | 0.90  
+30     |      -3110.4 |      685.6 | 0.58  
+100    |      -2341.5 |      -83.3 | 0.25  
+
+Read: lambda=0 is the naive attack (max damage, max detection). As lambda rises the attacker
+trades damage for stealth. If NO row both bites (drop>300) AND evades (detect<0.5) -> AE robust.

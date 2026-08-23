@@ -1,0 +1,35 @@
+=== EXP#19 joint model damage~score+budget (pooled + within-seed + cluster bootstrap) ===
+Parsed 40 checkpoints, 4 seeds ([np.int64(6), np.int64(7), np.int64(8), np.int64(9)]), budgets 20..200
+
+[Reference] simple r(damage, score)=+0.023 | simple r(damage, budget)=-0.701
+
+[1 POOLED joint model] damage ~ score + budget
+    partial r(damage, score | budget) = +0.486
+    standardized partial coef: score=+0.382, budget=-0.860
+
+[2 WITHIN-SEED joint model] (seed-demeaned; asks 'within one training run')
+    partial r(damage, score | budget) = +0.574
+    standardized partial coef: score=+0.458, budget=-0.938
+
+[3 CLUSTER BOOTSTRAP over 4 seeds, B=20000]
+    partial r(damage, score | budget): +0.486  95% CI [+0.310, +0.754]
+    budget std partial coef:           -0.860  95% CI [-1.049, -0.753]
+
+=== READ-OUT ===
+score|budget partial-corr CI EXCLUDES zero  ->  score retains a partial association (claim would need softening)
+budget partial coef CI < 0 (excludes zero)  ->  Result 2 survives the joint model: damage falls with budget controlling for score
+
+=== EXP#19b decoupled (coupling-artifact control via disjoint-episode split) ===
+Loaded 40 checkpoints from 12 shard files; episodes/ckpt: [50]
+
+[COUPLED  all-50]  partial r(damage, score|budget) = +0.486  (reproduces EXP#19; contains the artifact)
+[DECOUPLED split] partial r(damage, score|budget) = +0.307  (mean of even/odd splits: +0.205, +0.410)
+                  cluster-bootstrap 95% CI (even split) = [-0.026, +0.586]
+
+[CROSS-CHECK] partial r(attacked_return, score|budget) = +0.852  (coupling-free view)
+
+=== VERDICT ===
+Decoupled partial-r collapses toward zero / CI spans zero -> the +0.49 was largely the
+clean-baseline COUPLING ARTIFACT. The honest claim stands: no reliable score<->robustness
+link after decoupling; budget is the robustness axis. Reviewer #1 answered by the joint
+model WITHOUT a 'higher skill = more fragile' claim.

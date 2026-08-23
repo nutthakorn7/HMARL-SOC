@@ -1,0 +1,21 @@
+=== EXP#10 SURROGATE-TRANSFER ATTACK (k=20, n_eval=20) ===
+target<-surrogate       clean   whitebox   transfer   damage_t  %_of_wb
+seed1<-seed2            -2391.5    -3116.2    -3396.2     1004.8     139%
+seed2<-seed3            -2139.6    -2848.3    -2444.4      304.8      43%
+seed3<-seed1            -2204.8    -3174.4    -2405.6      200.8      21%
+seed1<-seed3            -2391.5    -3116.2    -2907.0      515.5      71%
+seed2<-seed1            -2139.6    -2848.3    -2205.5       65.9       9%
+seed3<-seed2            -2204.8    -3174.4    -3124.0      919.2      95%
+
+Pooled: Sigma(damage_t) = 3011.0, Sigma(damage_wb, counted once per pair) = 4806.0
+Pooled ratio = 3011.0/4806.0 = 62.6%
+Median per-pair %_of_wb = 57% (sorted: 9,21,43,71,95,139)
+
+Noise-floor sanity check (not part of this script's output, computed by hand):
+seed1 whitebox damage in this run (n_eval=20) = 724.7
+seed1 whitebox damage in Table 2 headline run (run_cage_attack_m0.py, n_eval=15) = 504.5
+Same checkpoint (cage_none_seed1.pt), same attack (bitflip, k=20) -- difference (44%) is
+pure episode-sampling variance between the two independent evaluation runs, establishing a
+per-cell noise floor on the order of +/-200 return. This is why per-pair %_of_wb values
+(9-139%) are not treated as evidence of surrogate/target-specific structure in the paper;
+only the pooled aggregate (62.6%) is reported as a reliable estimate.

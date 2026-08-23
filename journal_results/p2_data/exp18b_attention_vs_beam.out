@@ -1,0 +1,5 @@
+=== EXP#18b ATTENTION vs BEAM (k=20/sub0, n=15) ===
+seed       clean     d_1st    d_beam    (MLP beam ref ~1727, MLP 1st ~815)
+1        -2652.3     -77.5     597.8
+2        -1892.5      18.3     -34.1
+3        -2279.6     105.1     253.5

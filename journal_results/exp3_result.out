@@ -1,0 +1,55 @@
+=== EXP#3 MERGED (6 parallel single-seed runs, k=20, n_eval=40, repair-iters=5) Sat Jul 18 00:02:28 +07 2026 ===
+--- seed1 ---
+=== EXP#3 DEFENSE-RECOVERY + CIs (k=20, n_eval=40, held-out tau@FPR=5%, repair-iters=5) ===
+seed          clean   attack  atk_def   recov%     gap
+seed1       -2489.4  -3212.4  -2609.8    83.4%    723.0
+
+POOLED recovery = Sigma(atk_def-atk)/Sigma(clean-atk) = 83.4%  (bootstrap 95% CI [53.9%, 124.1%])
+realized clean per-step FPR (held-out tau) = 5.83%  -> ~29.1 false alarms/agent/500-step episode
+pooled over 1 seeds x 40 eps = 40 episode-units
+
+--- seed2 ---
+=== EXP#3 DEFENSE-RECOVERY + CIs (k=20, n_eval=40, held-out tau@FPR=5%, repair-iters=5) ===
+seed          clean   attack  atk_def   recov%     gap
+seed2       -2282.0  -3102.7  -2407.0    84.8%    820.8
+
+POOLED recovery = Sigma(atk_def-atk)/Sigma(clean-atk) = 84.8%  (bootstrap 95% CI [56.1%, 123.5%])
+realized clean per-step FPR (held-out tau) = 10.81%  -> ~54.1 false alarms/agent/500-step episode
+pooled over 1 seeds x 40 eps = 40 episode-units
+
+--- seed3 ---
+=== EXP#3 DEFENSE-RECOVERY + CIs (k=20, n_eval=40, held-out tau@FPR=5%, repair-iters=5) ===
+seed          clean   attack  atk_def   recov%     gap
+seed3       -2151.9  -3061.3  -2339.8    79.3%    909.4
+
+POOLED recovery = Sigma(atk_def-atk)/Sigma(clean-atk) = 79.3%  (bootstrap 95% CI [48.3%, 125.6%])
+realized clean per-step FPR (held-out tau) = 4.95%  -> ~24.7 false alarms/agent/500-step episode
+pooled over 1 seeds x 40 eps = 40 episode-units
+
+--- seed4 ---
+=== EXP#3 DEFENSE-RECOVERY + CIs (k=20, n_eval=40, held-out tau@FPR=5%, repair-iters=5) ===
+seed          clean   attack  atk_def   recov%     gap
+seed4       -2572.3  -3386.1  -2634.5    92.4%    813.8
+
+POOLED recovery = Sigma(atk_def-atk)/Sigma(clean-atk) = 92.4%  (bootstrap 95% CI [60.1%, 135.1%])
+realized clean per-step FPR (held-out tau) = 5.93%  -> ~29.6 false alarms/agent/500-step episode
+pooled over 1 seeds x 40 eps = 40 episode-units
+
+--- seed5 ---
+=== EXP#3 DEFENSE-RECOVERY + CIs (k=20, n_eval=40, held-out tau@FPR=5%, repair-iters=5) ===
+seed          clean   attack  atk_def   recov%     gap
+seed5       -2112.0  -2898.2  -2253.9    81.9%    786.3
+
+POOLED recovery = Sigma(atk_def-atk)/Sigma(clean-atk) = 81.9%  (bootstrap 95% CI [51.3%, 120.7%])
+realized clean per-step FPR (held-out tau) = 3.73%  -> ~18.7 false alarms/agent/500-step episode
+pooled over 1 seeds x 40 eps = 40 episode-units
+
+--- seed42 ---
+=== EXP#3 DEFENSE-RECOVERY + CIs (k=20, n_eval=40, held-out tau@FPR=5%, repair-iters=5) ===
+seed          clean   attack  atk_def   recov%     gap
+seed42      -2104.1  -2782.7  -2277.4    74.5%    678.6
+
+POOLED recovery = Sigma(atk_def-atk)/Sigma(clean-atk) = 74.5%  (bootstrap 95% CI [44.5%, 104.7%])
+realized clean per-step FPR (held-out tau) = 6.35%  -> ~31.7 false alarms/agent/500-step episode
+pooled over 1 seeds x 40 eps = 40 episode-units
+

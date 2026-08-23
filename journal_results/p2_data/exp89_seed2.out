@@ -1,0 +1,19 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/Users/pop7/.venvs/cage/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+=== EXP#8 REPAIR-ITERS SENSITIVITY (k=20, seeds=2, n_eval=15, hidden=32, FPR=5%) ===
+repair_iters=1   recovery= 103.8%  CI=[  67.3%,  150.9%]
+repair_iters=2   recovery=  76.1%  CI=[  38.9%,  117.4%]
+repair_iters=3   recovery=  70.8%  CI=[  25.1%,  112.0%]
+repair_iters=5   recovery=  74.9%  CI=[  36.7%,  116.5%]
+repair_iters=10  recovery=  74.9%  CI=[  36.7%,  116.5%]
+
+=== EXP#9 AE SIZE / THRESHOLD ABLATION (k=20, seeds=2, n_eval=15, repair_iters=5; validated default = hidden=32,FPR=5%) ===
+hidden=16  FPR=   5%  recovery=  66.1%  CI=[  37.2%,   87.0%]
+hidden=64  FPR=   5%  recovery=  93.0%  CI=[  42.3%,  156.0%]
+hidden=32  FPR=   1%  recovery= 103.3%  CI=[  66.2%,  150.3%]
+hidden=32  FPR=  10%  recovery=  70.6%  CI=[  23.2%,  111.2%]
+hidden=32  FPR=   5%  recovery=  74.9%  CI=[  36.7%,  116.5%]  <-- default

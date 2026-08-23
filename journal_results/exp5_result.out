@@ -1,0 +1,28 @@
+=== EXP#5 generalization Fri Jul 17 22:17:01 +07 2026 ===
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/Users/pop7/.venvs/cage/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+=== EXP#5A WHICH-AGENT (k=20, n=12, FiniteStateRed, damage vs clean per attacked agent) ===
+ckpt             clean    d@sub0    d@sub1    d@sub2    d@sub3      d@HQ
+seed1          -2432.6     863.6     -49.3     523.3    -395.1     231.2
+seed2          -1960.1     962.9    -129.3     656.9    -378.5     967.3
+seed3          -2350.4     750.2    -470.9     215.1    -395.9     407.8
+MEAN damage/agent: a0=859 a1=-217 a2=465 a3=-390 a4=535
+  -> is sub0 uniquely attackable, or do sub1-3 bite similarly? (selection-artifact check)
+
+=== EXP#5B MULTI-RED (k=20, n=12, attack sub0, clean & damage per red behavior) ===
+ckpt         red                  clean  attacked    damage
+seed1        FiniteStateRed     -2432.6   -3296.2     863.6
+seed1        DiscoveryFSRed      -885.9   -1530.7     644.8
+seed1        RandomSelectRed     -867.9   -1468.8     600.8
+seed2        FiniteStateRed     -1960.1   -2923.0     962.9
+seed2        DiscoveryFSRed      -688.2   -1757.2    1068.9
+seed2        RandomSelectRed     -999.6   -2077.8    1078.2
+seed3        FiniteStateRed     -2350.4   -3100.6     750.2
+seed3        DiscoveryFSRed     -1002.1   -1771.4     769.3
+seed3        RandomSelectRed     -885.9   -1931.7    1045.8
+MEAN damage/red: FiniteStateRed=859 DiscoveryFSRed=828 RandomSelectRed=908
+  -> does the attack bite across attacker behaviors (generalization)?

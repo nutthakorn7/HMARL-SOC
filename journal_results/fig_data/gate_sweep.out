@@ -1,0 +1,18 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/Users/pop7/.venvs/cage/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+collecting clean subnet obs from 6 rollouts...
+collected 11976 subnet-obs samples (dim 92)
+
+=== SANITY: is the attack just OBVIOUS (crude) or is detection genuinely non-trivial? ===
+clean obs: mean active bits = 8.8 / 92  (sparse?)
+k    | AE-AUC             | trivial(bitcount)-AUC | poison_active
+5    | AE=0.995 | bitcount=0.205 | 5.6
+10   | AE=1.000 (perfect) | bitcount=0.420 | 8.4
+20   | AE=1.000 (perfect) | bitcount=0.976 | 15.7
+40   | AE=1.000 (perfect) | bitcount=1.000 (ALSO perfect => attack obvious) | 33.3
+
+repair(k=40): poison differs from clean by 40.0 bits; AE-repaired(rounded) by 12.9 bits

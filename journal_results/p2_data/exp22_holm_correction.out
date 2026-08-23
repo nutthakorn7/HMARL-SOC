@@ -1,0 +1,25 @@
+=== EXP#22: HOLM-BONFERRONI on the 40-checkpoint secondary Wilcoxon family (reanalysis, no new compute) ===
+Source p-values: spectrum4_result.out (40 checkpoints, 4 seeds, n=50 paired episodes each)
+Motivation: SS4.1 promises Holm-Bonferroni across the family of SECONDARY tests; the 40
+per-checkpoint Wilcoxon tests are exactly such a family, and the paper previously reported
+only the uncorrected count.
+
+uncorrected p<0.05 : 29/40
+Holm-Bonferroni    : 21/40
+
+LOST under Holm (8) -- the weakest effects:
+   seed8_u60      damage=  446.3  p=0.0031
+   seed7_u80      damage=  512.2  p=0.0032
+   seed8_u100     damage=  457.6  p=0.0059
+   seed6_u120     damage=  363.5  p=0.0093
+   seed9_u60      damage=  360.6  p=0.0136
+   seed7_u200     damage=  275.8  p=0.0288
+   seed8_u120     damage=  358.0  p=0.0333
+   seed9_u200     damage=  267.9  p=0.0349
+
+SURVIVORS: damage range 381.7 .. 907.7
+survivors by training budget: {20: 4, 40: 4, 60: 2, 80: 3, 100: 3, 120: 2, 140: 2, 160: 1}
+
+READ-OUT: the count drops 29->21 but the qualitative claim is unchanged -- survivors still
+span u20..u160 (most of the practically-trained range). No u180/u200 checkpoint survives,
+which is consistent with Result 2 (damage falls with training budget).
